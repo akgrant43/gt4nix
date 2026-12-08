@@ -1,30 +1,32 @@
 Class {
-	#name : #NixOsBootGenerations,
-	#superclass : #Object,
+	#name : 'NixOsBootGenerations',
+	#superclass : 'Object',
 	#instVars : [
 		'entriesDirectory',
 		'entries'
 	],
-	#category : #'GToolkit-NixOs-Boot'
+	#category : 'GToolkit-NixOs-Boot',
+	#package : 'GToolkit-NixOs',
+	#tag : 'Boot'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NixOsBootGenerations >> entries [
 
 	^ entries ifNil: [ entries := self getEntries ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NixOsBootGenerations >> entriesDirectory [
 	^ entriesDirectory
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NixOsBootGenerations >> entriesDirectory: anObject [
 	entriesDirectory := anObject
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 NixOsBootGenerations >> getEntries [
 	| newEntries |
 
@@ -33,7 +35,7 @@ NixOsBootGenerations >> getEntries [
 	^ newEntries sorted: #generation descending.
 ]
 
-{ #category : #ui }
+{ #category : 'ui' }
 NixOsBootGenerations >> gtEntriesFor: aView [
 	<gtView>
 
@@ -43,7 +45,7 @@ NixOsBootGenerations >> gtEntriesFor: aView [
 		items: [ self entries ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NixOsBootGenerations >> initialize [
 
 	super initialize.

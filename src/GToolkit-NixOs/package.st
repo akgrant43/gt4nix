@@ -1,1 +1,1 @@
-Package { #name : #'GToolkit-NixOs' }
+Package { #name : 'GToolkit-NixOs' }

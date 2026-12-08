@@ -1,19 +1,21 @@
 Class {
-	#name : #NixOsBootEntry,
-	#superclass : #Object,
+	#name : 'NixOsBootEntry',
+	#superclass : 'Object',
 	#instVars : [
 		'file'
 	],
-	#category : #'GToolkit-NixOs-Boot'
+	#category : 'GToolkit-NixOs-Boot',
+	#package : 'GToolkit-NixOs',
+	#tag : 'Boot'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 NixOsBootEntry class >> file: aFileReference [
 
 	^ self new file: aFileReference
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NixOsBootEntry >> buildDate [
 	<return: #Date>
 
@@ -26,17 +28,17 @@ NixOsBootEntry >> buildDate [
 		ifNone: [ ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NixOsBootEntry >> file [
 	^ file
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NixOsBootEntry >> file: anObject [
 	file := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NixOsBootEntry >> generation [
 	"Answer the Generation number embedded in the version string"
 	| fields |
@@ -47,7 +49,7 @@ NixOsBootEntry >> generation [
 	^ fields second asNumber.
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NixOsBootEntry >> gtSummaryFor: aView [
 	<gtView>
 
@@ -60,7 +62,7 @@ NixOsBootEntry >> gtSummaryFor: aView [
 		send: #send
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NixOsBootEntry >> initrd [
 	<Return: #String>
 
@@ -70,7 +72,7 @@ NixOsBootEntry >> initrd [
 		ifNone: [ ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NixOsBootEntry >> kernelVersion [
 	<return: #String>
 
@@ -83,7 +85,7 @@ NixOsBootEntry >> kernelVersion [
 		ifNone: [ ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NixOsBootEntry >> linux [
 	<Return: #String>
 
@@ -93,7 +95,7 @@ NixOsBootEntry >> linux [
 		ifNone: [ ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NixOsBootEntry >> machineId [
 	<Return: #String>
 
@@ -103,7 +105,7 @@ NixOsBootEntry >> machineId [
 		ifNone: [ ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NixOsBootEntry >> options [
 	<Return: #String>
 
@@ -113,18 +115,17 @@ NixOsBootEntry >> options [
 		ifNone: [ ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NixOsBootEntry >> printOn: aStream [
-
 	aStream
 		<< (self version ifNil: [ '<unknown version> ' ]);
 		<< ', built on ';
 		<< (self buildDate
-			ifNil: [ '<unknown date> ' ]
-			ifNotNil: [ :date | date iso8601 ])
+				ifNil: [ '<unknown date> ' ]
+				ifNotNil: [ :date | date asIso8601 ])
 ]
 
-{ #category : #ui }
+{ #category : 'ui' }
 NixOsBootEntry >> summaryAttributes [
 
 	^ {
@@ -159,7 +160,7 @@ NixOsBootEntry >> summaryAttributes [
 	}
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NixOsBootEntry >> title [
 	<return: #String>
 
@@ -169,7 +170,7 @@ NixOsBootEntry >> title [
 		ifNone: [ '<Untitled>' ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 NixOsBootEntry >> version [
 	<Return: #String>
 
